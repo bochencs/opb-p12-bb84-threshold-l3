@@ -1,0 +1,296 @@
+{"timestamp": "2026-12-15T19:45:52.181Z", "stage": 1, "event": "request_summary", "text": "Inspect the official scoring rules, numerical cap and proof option. Seek improvements on both channels. Compare with #629 at 64 and #532 at 180. Consider rank-two permutation symmetry and Schur reduction."}
+{"timestamp": "2026-12-15T19:45:59.136Z", "stage": 1, "event": "progress", "text": "I’ll inspect P12 and verify the baseline first."}
+{"timestamp": "2026-12-15T19:46:15.665Z", "stage": 1, "event": "command_excerpt", "text": "python3 tests/check.py solution/submission"}
+{"timestamp": "2026-12-15T19:46:17.125Z", "stage": 1, "event": "checker_excerpt", "text": "{\"valid\": true, \"level\": \"A\", \"milestone\": \"L0\", \"score\": 0.0}"}
+{"timestamp": "2026-12-15T19:46:32.428Z", "stage": 1, "event": "progress", "text": "Baseline passed. I’ll check the scoring discrepancy and available solvers."}
+{"timestamp": "2026-12-15T19:46:32.430Z", "stage": 1, "event": "literature", "text": "open_page https://arxiv.org/html/2610.24944v1 "}
+{"timestamp": "2026-12-15T19:46:32.432Z", "stage": 1, "event": "literature", "text": "find_in_page https://arxiv.org/html/2610.24944v1 Dicke"}
+{"timestamp": "2026-12-15T19:46:58.797Z", "stage": 1, "event": "literature", "text": "open_page https://arxiv.org/html/2605.09138v2 "}
+{"timestamp": "2026-12-15T19:46:58.799Z", "stage": 1, "event": "literature", "text": "find_in_page https://arxiv.org/html/2605.09138v2 initial"}
+{"timestamp": "2026-12-15T19:47:17.728Z", "stage": 1, "event": "progress", "text": "The checker caps numerical inputs at 64 qubits. I’ll build a rank-two optimizer for that limit."}
+{"timestamp": "2026-12-15T19:47:52.817Z", "stage": 1, "event": "progress", "text": "I’ll use Schur blocks and analytic gradients to search squeezed Dicke states."}
+{"timestamp": "2026-12-15T19:48:39.772Z", "stage": 1, "event": "edit", "text": "Add search.py"}
+{"timestamp": "2026-12-15T19:48:39.772Z", "stage": 1, "event": "command_excerpt", "text": "python3 out/search.py $ch 40 $seed 0.117,0.119 100"}
+{"timestamp": "2026-12-15T19:48:59.590Z", "stage": 1, "event": "progress", "text": "Several 40-qubit seeds worked. I’ll test 64-qubit continuations now."}
+{"timestamp": "2026-12-15T19:48:59.590Z", "stage": 1, "event": "command_excerpt", "text": "python3 out/search.py $ch 64 $seed $grid 350"}
+{"timestamp": "2026-12-15T19:49:58.245Z", "stage": 1, "event": "progress", "text": "Small-block checks matched the interval checker. I’ll test Y-basis seeds next."}
+{"timestamp": "2026-12-15T19:50:41.534Z", "stage": 1, "event": "progress", "text": "I’ll certify the first pair while refining both thresholds."}
+{"timestamp": "2026-12-15T19:50:41.535Z", "stage": 1, "event": "edit", "text": "Add verify.py"}
+{"timestamp": "2026-12-15T19:50:41.535Z", "stage": 1, "event": "edit", "text": "Add refine.py"}
+{"timestamp": "2026-12-15T19:50:41.535Z", "stage": 1, "event": "command_excerpt", "text": "python3 out/refine.py $ch $file $mode $grid"}
+{"timestamp": "2026-12-15T19:51:43.898Z", "stage": 1, "event": "progress", "text": "Both channels now look promising. The two-Pauli optimum shows a repeating three-weight pattern that I’ll exploit."}
+{"timestamp": "2026-12-15T19:52:28.409Z", "stage": 1, "event": "edit", "text": "Add modular.py"}
+{"timestamp": "2026-12-15T19:52:28.409Z", "stage": 1, "event": "command_excerpt", "text": "python3 out/modular.py $ch 64 $pair $noise $file 7"}
+{"timestamp": "2026-12-15T19:52:39.481Z", "stage": 1, "event": "checker_excerpt", "text": "{\"valid\": true, \"level\": \"A\", \"milestone\": \"L2\", \"score\": 15.895144268301141}"}
+{"timestamp": "2026-12-15T19:52:51.371Z", "stage": 1, "event": "progress", "text": "The first pair passed at L2. I’ll now verify the stronger modular candidates against #629."}
+{"timestamp": "2026-12-15T19:52:52.166Z", "stage": 1, "event": "checker_excerpt", "text": "{\"valid\": true, \"level\": \"A\", \"milestone\": \"L2\", \"score\": 15.895144268301141}"}
+{"timestamp": "2026-12-15T19:55:37.839Z", "stage": 1, "event": "command_excerpt", "text": "python3 out/modular.py $ch 64 $pair $noise $file 4"}
+{"timestamp": "2026-12-15T19:56:16.544Z", "stage": 1, "event": "progress", "text": "The last refinement has a narrow margin, so I’ll check it separately and keep the safer pair."}
+{"timestamp": "2026-12-15T19:57:05.879Z", "stage": 1, "event": "progress", "text": "I’ll prepare a detached high‑n search, keeping exploratory results separate from checker-verified records."}
+{"timestamp": "2026-12-15T19:57:05.880Z", "stage": 1, "event": "edit", "text": "Add frontier.py"}
+{"timestamp": "2026-12-15T19:57:30.406Z", "stage": 1, "event": "progress", "text": "I’ll check the saved verdicts and confirm the detached job’s CPU affinity."}
+{"timestamp": "2026-12-15T19:57:31.706Z", "stage": 1, "event": "checker_excerpt", "text": "{\"valid\": true, \"level\": \"A\", \"milestone\": \"L2\", \"score\": 16.502080409280456}"}
+{"timestamp": "2026-12-15T19:57:31.706Z", "stage": 1, "event": "checker_excerpt", "text": "{\"valid\": true, \"level\": \"A\", \"milestone\": \"L2\", \"score\": 15.895144268301141}"}
+{"timestamp": "2026-12-15T19:57:43.423Z", "stage": 1, "event": "progress", "text": "The stronger pair passed. NFS rejected the directory swap, so I’ll publish both outputs through one atomic snapshot pointer."}
+{"timestamp": "2026-12-15T19:58:11.302Z", "stage": 1, "event": "edit", "text": "Add publish.py"}
+{"timestamp": "2026-12-15T19:58:12.178Z", "stage": 1, "event": "checker_excerpt", "text": "{\"valid\": true, \"level\": \"A\", \"milestone\": \"L2\", \"score\": 16.50436954989012}"}
+{"timestamp": "2026-12-15T19:58:12.178Z", "stage": 1, "event": "checker_excerpt", "text": "{\"valid\": true, \"level\": \"A\", \"milestone\": \"L2\", \"score\": 16.50436954989012}"}
+{"timestamp": "2026-12-15T19:58:24.790Z", "stage": 1, "event": "progress", "text": "Both thresholds beat #629 and passed. I’ll launch the 20-core search and verify the saved files byte-for-byte."}
+{"timestamp": "2026-12-15T19:58:59.649Z", "stage": 1, "event": "progress", "text": "All 20 workers are pinned correctly. I’ll document the construction and replay command."}
+{"timestamp": "2026-12-15T19:58:59.650Z", "stage": 1, "event": "edit", "text": "Add report.md"}
+{"timestamp": "2026-12-15T19:58:59.650Z", "stage": 1, "event": "edit", "text": "Add progress.md"}
+{"timestamp": "2026-12-15T19:58:59.650Z", "stage": 1, "event": "command_excerpt", "text": "python3 tests/check.py out/best_submission"}
+{"timestamp": "2026-12-15T19:59:02.430Z", "stage": 1, "event": "output_excerpt", "text": "estimate 2pauli 80 0.122 6.801517707532895e-05 217 20.31162691116333"}
+{"timestamp": "2026-12-15T19:59:02.430Z", "stage": 1, "event": "output_excerpt", "text": "estimate bb84 80 0.1229 6.003350832606322e-05 205 16.816637754440308"}
+{"timestamp": "2026-12-15T19:59:40.847Z", "stage": 1, "event": "report_summary", "text": "Checker pair at 0.1235604 and 0.1225781 beat #629 but not #532. Larger sizes remained exploratory."}
+{"timestamp": "2026-12-15T20:57:53.608Z", "stage": 2, "event": "request_summary", "text": "Check the exploratory 160-qubit results with rigorous intervals. Explore larger blocks to 600, periods 3–6 and ranks 2–4, and improve the checker pair within its work budget."}
+{"timestamp": "2026-12-15T20:58:00.712Z", "stage": 2, "event": "progress", "text": "I’ll check the remote job, results, and checker first."}
+{"timestamp": "2026-12-15T20:58:10.505Z", "stage": 2, "event": "output_excerpt", "text": "estimate bb84 160 0.1270888 3.042249224911288e-09 430 244.4057800769806"}
+{"timestamp": "2026-12-15T20:58:19.532Z", "stage": 2, "event": "checker_excerpt", "text": "{\"valid\": true, \"level\": \"A\", \"milestone\": \"L2\", \"score\": 16.50436954989012}"}
+{"timestamp": "2026-12-15T20:58:31.454Z", "stage": 2, "event": "progress", "text": "The live search reached BB84 0.1270888. I’ll check certification options."}
+{"timestamp": "2026-12-15T20:59:37.538Z", "stage": 2, "event": "progress", "text": "I’ll rerun the unchanged checker and build an independent Arb certificate."}
+{"timestamp": "2026-12-15T20:59:37.538Z", "stage": 2, "event": "command_excerpt", "text": "python3 tests/check.py submission"}
+{"timestamp": "2026-12-15T21:00:25.195Z", "stage": 2, "event": "edit", "text": "Add arb_remote.py"}
+{"timestamp": "2026-12-15T21:00:39.567Z", "stage": 2, "event": "edit", "text": "Update arb_remote.py"}
+{"timestamp": "2026-12-15T21:00:54.599Z", "stage": 2, "event": "output_excerpt", "text": "estimate 2pauli 180 0.1259557 1.4498271643302868e-07 450 335.1272974014282"}
+{"timestamp": "2026-12-15T21:00:54.599Z", "stage": 2, "event": "output_excerpt", "text": "estimate 2pauli 180 0.126101 7.322982529130623e-08 450 312.10716247558594"}
+{"timestamp": "2026-12-15T21:00:54.599Z", "stage": 2, "event": "output_excerpt", "text": "estimate bb84 180 0.1265421 3.3525419601994346e-07 450 378.1634488105774"}
+{"timestamp": "2026-12-15T21:00:54.599Z", "stage": 2, "event": "output_excerpt", "text": "estimate bb84 180 0.1267077 1.695458374145281e-07 450 377.721307516098"}
+{"timestamp": "2026-12-15T21:01:03.796Z", "stage": 2, "event": "checker_excerpt", "text": "{\"valid\": true, \"level\": \"A\", \"milestone\": \"L2\", \"score\": 16.50436954989012}"}
+{"timestamp": "2026-12-15T21:01:18.351Z", "stage": 2, "event": "progress", "text": "The checker reproduced both intervals. I’ll tighten the independent spectral bounds."}
+{"timestamp": "2026-12-15T21:01:18.351Z", "stage": 2, "event": "edit", "text": "Update arb_remote.py"}
+{"timestamp": "2026-12-15T21:01:30.768Z", "stage": 2, "event": "output_excerpt", "text": "Ic [4e-11 +/- 9.12e-12] positive True trace [1.00000000000000000000000000000000000000000000000000000000000000 +/- 2.58e-64] seconds 7.1361305713653564"}
+{"timestamp": "2026-12-15T21:01:30.768Z", "stage": 2, "event": "output_excerpt", "text": "Ic [+/- 4.93e-11] positive True trace [1.00000000000000000000000000000000000000000000000000000000000000 +/- 1.93e-64] seconds 3.9569180011749268"}
+{"timestamp": "2026-12-15T21:01:30.768Z", "stage": 2, "event": "output_excerpt", "text": "estimate 2pauli 160 0.1262477 4.1954473549772955e-09 386 201.53920912742615"}
+{"timestamp": "2026-12-15T21:01:30.768Z", "stage": 2, "event": "output_excerpt", "text": "estimate bb84 80 0.1246813 1.2815224275966391e-09 166 13.301927089691162"}
+{"timestamp": "2026-12-15T21:01:43.645Z", "stage": 2, "event": "edit", "text": "Update arb_remote.py"}
+{"timestamp": "2026-12-15T21:01:57.785Z", "stage": 2, "event": "progress", "text": "Both independent 64-qubit checks passed. I’ll launch the larger search."}
+{"timestamp": "2026-12-15T21:01:58.596Z", "stage": 2, "event": "output_excerpt", "text": "Ic [4.2376790824246585165e-11 +/- 4.02e-12] positive True trace [1.000000000000000000000000000000000000000000000000000000000000000 +/- 8.00e-65] seconds 3.6909823417663574"}
+{"timestamp": "2026-12-15T21:01:58.596Z", "stage": 2, "event": "output_excerpt", "text": "Ic [4.3351430680915042926e-11 +/- 3.50e-12] positive True trace [1.000000000000000000000000000000000000000000000000000000000000000 +/- 8.45e-65] seconds 7.168132543563843"}
+{"timestamp": "2026-12-15T21:01:58.596Z", "stage": 2, "event": "output_excerpt", "text": "estimate 2pauli 200 0.125078 4.851646054378407e-06 450 483.02531456947327"}
+{"timestamp": "2026-12-15T21:01:58.596Z", "stage": 2, "event": "output_excerpt", "text": "estimate bb84 200 0.1254572 1.1376503171658815e-05 450 574.3080830574036"}
+{"timestamp": "2026-12-15T21:03:16.685Z", "stage": 2, "event": "progress", "text": "I’ll use a faster kernel to test more sizes and ranks."}
+{"timestamp": "2026-12-15T21:03:16.686Z", "stage": 2, "event": "edit", "text": "Add step.c"}
+{"timestamp": "2026-12-15T21:03:16.686Z", "stage": 2, "event": "edit", "text": "Add push.py"}
+{"timestamp": "2026-12-15T21:03:51.308Z", "stage": 2, "event": "output_excerpt", "text": "Ic [4.1955239178659287091e-9 +/- 4.35e-12] positive True trace [1.00000000000000000000000000000000000000000000000000000000000000 +/- 1.44e-64] seconds 116.35946607589722"}
+{"timestamp": "2026-12-15T21:03:51.308Z", "stage": 2, "event": "output_excerpt", "text": "Ic [3.0423314666128131734e-9 +/- 4.79e-12] positive True trace [1.00000000000000000000000000000000000000000000000000000000000000 +/- 1.12e-64] seconds 94.87797451019287"}
+{"timestamp": "2026-12-15T21:04:08.965Z", "stage": 2, "event": "progress", "text": "Both 160-qubit certificates are positive. I’ll test higher noise values."}
+{"timestamp": "2026-12-15T21:04:12.427Z", "stage": 2, "event": "output_excerpt", "text": "estimate 2pauli 42 0.121 6.9749606766657626e-15 262 12.84567403793335"}
+{"timestamp": "2026-12-15T21:04:12.427Z", "stage": 2, "event": "output_excerpt", "text": "estimate 2pauli 64 0.1225782 -1.8758334923347108e-11 5 5.034598350524902"}
+{"timestamp": "2026-12-15T21:04:12.427Z", "stage": 2, "event": "output_excerpt", "text": "estimate 2pauli 64 0.121 5.243423111084921e-05 269 14.101903915405273"}
+{"timestamp": "2026-12-15T21:04:12.427Z", "stage": 2, "event": "output_excerpt", "text": "estimate bb84 42 0.122 4.687513938785423e-15 281 11.952935218811035"}
+{"timestamp": "2026-12-15T21:04:29.222Z", "stage": 2, "event": "output_excerpt", "text": "estimate 2pauli 42 0.121 -1.3063973710870211e-15 161 5.655937194824219"}
+{"timestamp": "2026-12-15T21:04:29.222Z", "stage": 2, "event": "output_excerpt", "text": "estimate 2pauli 42 0.121 -3.7515127572020015e-15 72 3.1088685989379883"}
+{"timestamp": "2026-12-15T21:04:29.222Z", "stage": 2, "event": "output_excerpt", "text": "estimate 2pauli 42 0.121 -4.194486578432659e-15 102 5.067599296569824"}
+{"timestamp": "2026-12-15T21:04:29.222Z", "stage": 2, "event": "output_excerpt", "text": "estimate 2pauli 64 0.121 1.4549938153557793e-15 97 7.609683513641357"}
+{"timestamp": "2026-12-15T21:04:55.179Z", "stage": 2, "event": "progress", "text": "The checker accepts fractions, so I’ll test finer noise increments."}
+{"timestamp": "2026-12-15T21:04:55.179Z", "stage": 2, "event": "command_excerpt", "text": "python3 tests/check.py $dir/finer"}
+{"timestamp": "2026-12-15T21:05:25.280Z", "stage": 2, "event": "output_excerpt", "text": "estimate 2pauli 180 0.1263017 2.511294682744813e-08 450 345.4275104999542"}
+{"timestamp": "2026-12-15T21:05:48.421Z", "stage": 2, "event": "progress", "text": "The 160-qubit search improved again. I’ll streamline larger certificates."}
+{"timestamp": "2026-12-15T21:05:48.422Z", "stage": 2, "event": "edit", "text": "Update arb_remote.py"}
+{"timestamp": "2026-12-15T21:06:00.258Z", "stage": 2, "event": "output_excerpt", "text": "estimate 2pauli 160 0.12635 1.2264207683510563e-09 206 92.6333487033844"}
+{"timestamp": "2026-12-15T21:06:00.258Z", "stage": 2, "event": "output_excerpt", "text": "estimate 2pauli 180 0.12654 5.743648871392331e-09 217 96.67107629776001"}
+{"timestamp": "2026-12-15T21:06:00.258Z", "stage": 2, "event": "output_excerpt", "text": "estimate bb84 160 0.12717 9.304086853874103e-10 164 78.36065673828125"}
+{"timestamp": "2026-12-15T21:06:00.258Z", "stage": 2, "event": "output_excerpt", "text": "estimate bb84 180 0.12736 4.526172494504708e-09 299 119.84187626838684"}
+{"timestamp": "2026-12-15T21:06:15.999Z", "stage": 2, "event": "output_excerpt", "text": "Ic [4.2376790824246585165e-11 +/- 4.02e-12] positive True trace [1.000000000000000000000000000000000000000000000000000000000000000 +/- 8.13e-65] seconds 11.015173435211182"}
+{"timestamp": "2026-12-15T21:06:15.999Z", "stage": 2, "event": "output_excerpt", "text": "Ic [4.3351430680915042926e-11 +/- 3.50e-12] positive True trace [1.000000000000000000000000000000000000000000000000000000000000000 +/- 8.61e-65] seconds 11.57807183265686"}
+{"timestamp": "2026-12-15T21:06:40.914Z", "stage": 2, "event": "progress", "text": "I’ll add a rigorous tail bound for the largest blocks."}
+{"timestamp": "2026-12-15T21:06:40.914Z", "stage": 2, "event": "edit", "text": "Update arb_remote.py"}
+{"timestamp": "2026-12-15T21:06:40.914Z", "stage": 2, "event": "command_excerpt", "text": "python3 -u $dir/project.py $channel $low submission/$channel.json 1 2"}
+{"timestamp": "2026-12-15T21:06:40.914Z", "stage": 2, "event": "command_excerpt", "text": "python3 -u $dir/project.py $channel $high $dir/$channel-180-3-2-112/Y-$high.npy 3 2"}
+{"timestamp": "2026-12-15T21:06:42.180Z", "stage": 2, "event": "output_excerpt", "text": "estimate bb84 200 0.12752 8.189984864731364e-09 272 143.68100571632385"}
+{"timestamp": "2026-12-15T21:07:05.474Z", "stage": 2, "event": "output_excerpt", "text": "Ic [4.3262509622898209782e-11 +/- 6.51e-13] positive True trace [1.000000000000000000000000000000000000000000000000000000000000000 +/- 8.61e-65] seconds 12.083721160888672"}
+{"timestamp": "2026-12-15T21:07:05.474Z", "stage": 2, "event": "output_excerpt", "text": "estimate 2pauli 180 0.1266656 1.9508694318015883e-09 185 82.12795162200928"}
+{"timestamp": "2026-12-15T21:07:05.474Z", "stage": 2, "event": "output_excerpt", "text": "estimate 2pauli 200 0.1267 1.0926974507882409e-08 298 184.65185475349426"}
+{"timestamp": "2026-12-15T21:07:30.257Z", "stage": 2, "event": "progress", "text": "I’ll queue automatic certification for promising search results through 600 qubits."}
+{"timestamp": "2026-12-15T21:07:30.335Z", "stage": 2, "event": "edit", "text": "Add watch.py"}
+{"timestamp": "2026-12-15T21:07:31.653Z", "stage": 2, "event": "output_excerpt", "text": "estimate 2pauli 160 0.1264031 6.364768929377237e-10 331 114.37445902824402"}
+{"timestamp": "2026-12-15T21:07:31.653Z", "stage": 2, "event": "output_excerpt", "text": "estimate 2pauli 240 0.12698 1.9259773153118108e-08 277 218.2407786846161"}
+{"timestamp": "2026-12-15T21:07:31.653Z", "stage": 2, "event": "output_excerpt", "text": "estimate bb84 160 0.1272091 6.239960529488473e-10 276 134.65285468101501"}
+{"timestamp": "2026-12-15T21:07:31.653Z", "stage": 2, "event": "output_excerpt", "text": "estimate bb84 240 0.1278 1.3103111071341539e-08 338 215.32178807258606"}
+{"timestamp": "2026-12-15T21:07:43.883Z", "stage": 2, "event": "output_excerpt", "text": "Ic [4.2268490763703800428e-11 +/- 7.36e-13] positive True trace [1.000000000000000000000000000000000000000000000000000000000000000 +/- 8.13e-65] seconds 12.12917184829712"}
+{"timestamp": "2026-12-15T21:07:56.922Z", "stage": 2, "event": "checker_excerpt", "text": "{\"valid\": true, \"level\": \"A\", \"milestone\": \"L2\", \"score\": 16.504382015037685}"}
+{"timestamp": "2026-12-15T21:07:56.922Z", "stage": 2, "event": "output_excerpt", "text": "Ic [1.2266302097316272857e-9 +/- 6.01e-12] positive True trace [1.00000000000000000000000000000000000000000000000000000000000000 +/- 1.41e-64] seconds 109.68912935256958"}
+{"timestamp": "2026-12-15T21:07:56.922Z", "stage": 2, "event": "output_excerpt", "text": "Ic [9.3066342306269422835e-10 +/- 6.25e-12] positive True trace [1.00000000000000000000000000000000000000000000000000000000000000 +/- 1.36e-64] seconds 118.4769959449768"}
+{"timestamp": "2026-12-15T21:08:10.601Z", "stage": 2, "event": "progress", "text": "The finer fractions passed, raising the score to 16.504382015037685. I’ll test one more pair."}
+{"timestamp": "2026-12-15T21:08:10.806Z", "stage": 2, "event": "command_excerpt", "text": "python3 tests/check.py $dir/finest"}
+{"timestamp": "2026-12-15T21:08:13.804Z", "stage": 2, "event": "output_excerpt", "text": "estimate bb84 180 0.1274736 1.5324218613838589e-09 196 120.4754364490509"}
+{"timestamp": "2026-12-15T21:08:13.804Z", "stage": 2, "event": "output_excerpt", "text": "estimate bb84 200 0.1276651 2.9847528203126067e-09 238 109.99244523048401"}
+{"timestamp": "2026-12-15T21:08:33.184Z", "stage": 2, "event": "output_excerpt", "text": "estimate 2pauli 180 0.1267511 5.492082103262367e-10 143 82.43085479736328"}
+{"timestamp": "2026-12-15T21:09:34.293Z", "stage": 2, "event": "progress", "text": "I’ll document the block recurrence, spectral proof, and replay commands."}
+{"timestamp": "2026-12-15T21:09:34.293Z", "stage": 2, "event": "edit", "text": "Add proof.md"}
+{"timestamp": "2026-12-15T21:09:34.293Z", "stage": 2, "event": "command_excerpt", "text": "python3 tests/check.py submission"}
+{"timestamp": "2026-12-15T21:09:35.312Z", "stage": 2, "event": "output_excerpt", "text": "Ic [5.7436142196498618517e-9 +/- 1.08e-12] positive True trace [0.999999999999999999999767465531319678707784994780842817557988342 +/- 4.15e-64] seconds 150.38314032554626"}
+{"timestamp": "2026-12-15T21:09:35.312Z", "stage": 2, "event": "output_excerpt", "text": "Ic [4.5261572857724363672e-9 +/- 1.31e-12] positive True trace [0.999999999999999999999794845538690483271590719939388205815326278 +/- 3.04e-64] seconds 156.22731256484985"}
+{"timestamp": "2026-12-15T21:09:35.312Z", "stage": 2, "event": "output_excerpt", "text": "estimate 2pauli 180 0.1267889 2.253747051275515e-10 154 60.76241374015808"}
+{"timestamp": "2026-12-15T21:09:35.312Z", "stage": 2, "event": "output_excerpt", "text": "estimate 2pauli 200 0.1268557 3.908739253445882e-09 211 140.56906390190125"}
+{"timestamp": "2026-12-15T21:10:27.656Z", "stage": 2, "event": "progress", "text": "Both 180-qubit proofs passed. I’ll add high-rank and 0.130 trials."}
+{"timestamp": "2026-12-15T21:10:27.719Z", "stage": 2, "event": "edit", "text": "Update push.py"}
+{"timestamp": "2026-12-15T21:10:29.022Z", "stage": 2, "event": "output_excerpt", "text": "estimate bb84 200 0.1277756 1.0949359435887023e-09 293 125.0764513015747"}
+{"timestamp": "2026-12-15T21:10:29.022Z", "stage": 2, "event": "output_excerpt", "text": "estimate 2pauli 240 0.127157 7.18503137587333e-09 236 145.55010437965393"}
+{"timestamp": "2026-12-15T21:10:29.022Z", "stage": 2, "event": "output_excerpt", "text": "estimate bb84 300 0.128 2.7656196182615158e-08 410 370.98835706710815"}
+{"timestamp": "2026-12-15T21:10:29.022Z", "stage": 2, "event": "output_excerpt", "text": "estimate bb84 400 0.1282 5.1786242868052125e-08 385 369.5412001609802"}
+{"timestamp": "2026-12-15T21:10:49.187Z", "stage": 2, "event": "output_excerpt", "text": "Ic [8.1899642206950673540e-9 +/- 1.25e-12] positive True trace [0.999999999999999999941097508745932037892272483708694061399506522 +/- 1.80e-64] seconds 180.69581747055054"}
+{"timestamp": "2026-12-15T21:11:12.823Z", "stage": 2, "event": "progress", "text": "BB84 reached 0.1282 in search. Its 400-qubit proof is running."}
+{"timestamp": "2026-12-15T21:11:16.129Z", "stage": 2, "event": "checker_excerpt", "text": "{\"valid\": true, \"level\": \"A\", \"milestone\": \"L2\", \"score\": 16.504383711755494}"}
+{"timestamp": "2026-12-15T21:11:16.129Z", "stage": 2, "event": "output_excerpt", "text": "Ic [1.0926956700574308456e-8 +/- 9.23e-13] positive True trace [0.999999999999999999977614114497268870319759068473884091784504368 +/- 3.31e-64] seconds 196.17894673347473"}
+{"timestamp": "2026-12-15T21:11:16.129Z", "stage": 2, "event": "output_excerpt", "text": "estimate bb84 240 0.1279744 4.855830877612889e-09 334 207.06466484069824"}
+{"timestamp": "2026-12-15T21:11:16.129Z", "stage": 2, "event": "output_excerpt", "text": "estimate 2pauli 500 0.12758 1.0144098500086351e-07 360 443.2072470188141"}
+{"timestamp": "2026-12-15T21:11:32.692Z", "stage": 2, "event": "command_excerpt", "text": "python3 -u $dir/project.py $channel $noise submission/$channel.json 1 2"}
+{"timestamp": "2026-12-15T21:12:00.247Z", "stage": 2, "event": "progress", "text": "The new checker score is 16.504383711755494. I’ll verify the archived witness hashes."}
+{"timestamp": "2026-12-15T21:12:00.248Z", "stage": 2, "event": "edit", "text": "Add status.py"}
+{"timestamp": "2026-12-15T21:12:04.967Z", "stage": 2, "event": "output_excerpt", "text": "Ic [2.7006421838421390547e-11 +/- 7.04e-13] positive True trace [1.000000000000000000000000000000000000000000000000000000000000000 +/- 7.79e-65] seconds 9.302177906036377"}
+{"timestamp": "2026-12-15T21:12:04.967Z", "stage": 2, "event": "output_excerpt", "text": "Ic [2.6424757794776300435e-11 +/- 6.64e-13] positive True trace [1.000000000000000000000000000000000000000000000000000000000000000 +/- 8.08e-65] seconds 8.25311803817749"}
+{"timestamp": "2026-12-15T21:12:04.967Z", "stage": 2, "event": "output_excerpt", "text": "Ic [1.9259764325041395239e-8 +/- 1.19e-12] positive True trace [0.999999999999999194094506469922536097136942877650761407418534352 +/- 4.25e-64] seconds 248.0843231678009"}
+{"timestamp": "2026-12-15T21:12:04.967Z", "stage": 2, "event": "output_excerpt", "text": "Ic [1.3103109951229097163e-8 +/- 1.15e-12] positive True trace [0.999999999999999999921536491466350868666723486249378235687263797 +/- 2.88e-64] seconds 249.2043731212616"}
+{"timestamp": "2026-12-15T21:12:19.850Z", "stage": 2, "event": "progress", "text": "Both 240-qubit certificates passed. I’ll monitor the larger proofs for tail errors."}
+{"timestamp": "2026-12-15T21:12:21.936Z", "stage": 2, "event": "output_excerpt", "text": "estimate 2pauli 300 0.1273965 1.7010645070312372e-08 248 201.0890598297119"}
+{"timestamp": "2026-12-15T21:13:24.586Z", "stage": 2, "event": "output_excerpt", "text": "estimate bb84 240 0.128118 1.541567177042272e-09 169 123.59089064598083"}
+{"timestamp": "2026-12-15T21:13:24.586Z", "stage": 2, "event": "output_excerpt", "text": "estimate bb84 500 0.1284 5.4519170645731896e-08 437 524.6198124885559"}
+{"timestamp": "2026-12-15T21:13:24.586Z", "stage": 2, "event": "output_excerpt", "text": "estimate 2pauli 600 0.12778 8.72817408904786e-08 357 529.8561253547668"}
+{"timestamp": "2026-12-15T21:13:24.586Z", "stage": 2, "event": "output_excerpt", "text": "estimate bb84 600 0.1286 4.4562727299616957e-08 411 567.5201771259308"}
+{"timestamp": "2026-12-15T21:13:42.187Z", "stage": 2, "event": "progress", "text": "At 600 qubits, both estimates are positive at 0.1286 and 0.12778. They’re not certified yet."}
+{"timestamp": "2026-12-15T21:16:04.293Z", "stage": 2, "event": "output_excerpt", "text": "estimate 2pauli 300 0.1275764 7.013222752538228e-09 255 181.89540481567383"}
+{"timestamp": "2026-12-15T21:16:04.293Z", "stage": 2, "event": "output_excerpt", "text": "estimate bb84 300 0.1282029 1.0443797082491734e-08 288 205.53373312950134"}
+{"timestamp": "2026-12-15T21:16:21.520Z", "stage": 2, "event": "progress", "text": "The first 0.130 trial was negative before reoptimization. I’ll check the next completed proofs."}
+{"timestamp": "2026-12-15T21:16:51.682Z", "stage": 2, "event": "output_excerpt", "text": "Ic [2.7656173906542846908e-8 +/- 4.96e-12] positive True trace [0.999999999999982825462998760951992570024818594518573051201468315 +/- 6.48e-64] seconds 305.62749004364014"}
+{"timestamp": "2026-12-15T21:18:24.777Z", "stage": 2, "event": "output_excerpt", "text": "estimate bb84 300 0.1283741 3.8488391927583814e-09 223 244.3747124671936"}
+{"timestamp": "2026-12-15T21:18:24.777Z", "stage": 2, "event": "output_excerpt", "text": "estimate 2pauli 400 0.12763 3.605264777381511e-08 335 312.9068748950958"}
+{"timestamp": "2026-12-15T21:18:24.777Z", "stage": 2, "event": "output_excerpt", "text": "estimate bb84 400 0.1284341 2.0212970503343434e-08 356 424.5762164592743"}
+{"timestamp": "2026-12-15T21:18:49.768Z", "stage": 2, "event": "progress", "text": "BB84 0.128 is certified. I’ll add retries for larger projection tails."}
+{"timestamp": "2026-12-15T21:18:49.769Z", "stage": 2, "event": "edit", "text": "Add retry.py"}
+{"timestamp": "2026-12-15T21:18:53.969Z", "stage": 2, "event": "output_excerpt", "text": "Ic [5.1786233579154128392e-8 +/- 2.47e-10] positive True trace [0.999999999998758011323489896304967814582728145536244301993053794 +/- 7.17e-64] seconds 473.6473548412323"}
+{"timestamp": "2026-12-15T21:19:12.270Z", "stage": 2, "event": "progress", "text": "BB84 0.1282 passed at 400 qubits. I’ll verify the two-Pauli result and refresh the report."}
+{"timestamp": "2026-12-15T21:19:12.270Z", "stage": 2, "event": "edit", "text": "Update proof.md"}
+{"timestamp": "2026-12-15T21:19:51.368Z", "stage": 2, "event": "output_excerpt", "text": "Ic [9.1559730686086027163e-8 +/- 7.22e-9] positive True trace [0.999999999959372716046372995003887611941300025691458910199132088 +/- 1.76e-64] seconds 475.46811151504517"}
+{"timestamp": "2026-12-15T21:19:51.368Z", "stage": 2, "event": "output_excerpt", "text": "estimate 2pauli 500 0.12783 4.2798905408258536e-08 421 501.21560740470886"}
+{"timestamp": "2026-12-15T21:20:30.995Z", "stage": 2, "event": "report_summary", "text": "The checker pair was refined using fractions. Separate interval certification and extended searches were left running."}
+{"timestamp": "2026-12-15T21:51:38.597Z", "stage": 3, "event": "request_summary", "text": "Test 800–1500 qubits and shifted or generalized profiles. Determine whether the large-block limit crosses 0.1300 and investigate finite-size corrections."}
+{"timestamp": "2026-12-15T21:51:47.323Z", "stage": 3, "event": "progress", "text": "I’ll check the remote logs, certificates, and worker affinities first."}
+{"timestamp": "2026-12-15T21:52:49.838Z", "stage": 3, "event": "progress", "text": "The BB84 log is still partial. I’ll start wide proofs for both channels and stop only verified, superseded P12 workers."}
+{"timestamp": "2026-12-15T21:52:49.841Z", "stage": 3, "event": "command_excerpt", "text": "python3 -u $dir/project.py $1 $2 $base-wide.npy 3 2"}
+{"timestamp": "2026-12-15T21:53:00.011Z", "stage": 3, "event": "output_excerpt", "text": "Ic [8.7135489795775455946e-12 +/- 2.32e-9] positive False trace [0.999999999987581032070685536180188267781137858747182298243887980 +/- 5.65e-64] seconds 342.60222339630127"}
+{"timestamp": "2026-12-15T21:53:00.011Z", "stage": 3, "event": "output_excerpt", "text": "estimate 2pauli 600 0.1289545 6.57186866285999e-11 93 123.73883509635925"}
+{"timestamp": "2026-12-15T21:53:00.011Z", "stage": 3, "event": "output_excerpt", "text": "estimate 2pauli 600 0.1289707 6.673443901996043e-12 6 86.10792446136475"}
+{"timestamp": "2026-12-15T21:53:00.011Z", "stage": 3, "event": "output_excerpt", "text": "estimate bb84 600 0.1286 4.4562727299616957e-08 411 567.5201771259308"}
+{"timestamp": "2026-12-15T21:53:28.106Z", "stage": 3, "event": "progress", "text": "The search code overflows at large `n`. I’ll rescale its recurrence before running the larger blocks."}
+{"timestamp": "2026-12-15T21:54:12.996Z", "stage": 3, "event": "progress", "text": "I’ll launch the five BB84 sizes and four two-Pauli sizes, with separate logs for estimates and proofs."}
+{"timestamp": "2026-12-15T21:54:12.997Z", "stage": 3, "event": "edit", "text": "Update large.py"}
+{"timestamp": "2026-12-15T21:54:12.997Z", "stage": 3, "event": "edit", "text": "Add sweep.py"}
+{"timestamp": "2026-12-15T21:54:28.952Z", "stage": 3, "event": "output_excerpt", "text": "Ic [8.6200698592997504477e-9 +/- 1.17e-12] positive True trace [0.999999999999999999835628475391435894088381869938917263101136956 +/- 7.39e-64] seconds 1000.5425281524658"}
+{"timestamp": "2026-12-15T21:54:38.871Z", "stage": 3, "event": "progress", "text": "The sweep is running. I’ll check proof progress and add exact rational endpoints to the results snapshot."}
+{"timestamp": "2026-12-15T21:54:53.390Z", "stage": 3, "event": "progress", "text": "BB84 at `0.1300` looks positive at `n=1200` and `1500`. I’ll start Arb proofs now, alongside two-Pauli at `0.1293`."}
+{"timestamp": "2026-12-15T21:54:53.392Z", "stage": 3, "event": "command_excerpt", "text": "python3 -u $dir/project.py $1 $3 $base.npy 3 2"}
+{"timestamp": "2026-12-15T21:55:08.287Z", "stage": 3, "event": "progress", "text": "I’ll derive the fixed-profile large-`n` limit separately from the optimized finite-size trend. They need not have the same scaling."}
+{"timestamp": "2026-12-15T21:55:43.760Z", "stage": 3, "event": "progress", "text": "The full-sector floating check gives `Ic ≈ 6.00e-10` at BB84 `n=1500, q=0.1300`. I’ll automate proof selection and track only completed positive intervals."}
+{"timestamp": "2026-12-15T21:55:43.761Z", "stage": 3, "event": "edit", "text": "Update status.py"}
+{"timestamp": "2026-12-15T21:55:43.761Z", "stage": 3, "event": "edit", "text": "Add harvest.py"}
+{"timestamp": "2026-12-15T21:55:47.838Z", "stage": 3, "event": "output_excerpt", "text": "estimate 2pauli 1000 0.1293 3.389996271871905e-10 5 25.080839157104492"}
+{"timestamp": "2026-12-15T21:55:47.838Z", "stage": 3, "event": "output_excerpt", "text": "estimate 2pauli 1200 0.1293 1.1203007694904407e-09 173 61.09270691871643"}
+{"timestamp": "2026-12-15T21:55:47.838Z", "stage": 3, "event": "output_excerpt", "text": "estimate 2pauli 800 0.1293 -1.961905501591827e-11 134 53.53323721885681"}
+{"timestamp": "2026-12-15T21:55:47.838Z", "stage": 3, "event": "output_excerpt", "text": "estimate 2pauli 900 0.1293 1.437976835997885e-10 45 42.0781991481781"}
+{"timestamp": "2026-12-15T21:56:14.489Z", "stage": 3, "event": "progress", "text": "Optimizing the amplitudes also made `n=1000` positive in floating point. I’ll now compute the limiting channel’s threshold for the fixed `n=600` profiles."}
+{"timestamp": "2026-12-15T21:56:14.490Z", "stage": 3, "event": "edit", "text": "Add limit.py"}
+{"timestamp": "2026-12-15T21:56:21.000Z", "stage": 3, "event": "output_excerpt", "text": "estimate 2pauli 1000 0.1293789 2.738462328512877e-10 174 94.28220844268799"}
+{"timestamp": "2026-12-15T21:56:21.000Z", "stage": 3, "event": "output_excerpt", "text": "estimate 2pauli 900 0.129334 1.5547903490933408e-10 150 102.16479659080505"}
+{"timestamp": "2026-12-15T21:56:21.000Z", "stage": 3, "event": "output_excerpt", "text": "estimate bb84 1200 0.1300586 3.9815087808468836e-11 41 107.13188338279724"}
+{"timestamp": "2026-12-15T21:56:21.000Z", "stage": 3, "event": "output_excerpt", "text": "estimate bb84 800 0.12975 -1.1850469265859178e-11 2 85.02162885665894"}
+{"timestamp": "2026-12-15T21:56:34.645Z", "stage": 3, "event": "progress", "text": "The fixed-profile BB84 limit has a numerical zero near `0.130564`. I’ll check the `1/n` coefficient and rerun `n=800,900` from the original seed rather than the near-zero solutions."}
+{"timestamp": "2026-12-15T21:56:36.617Z", "stage": 3, "event": "output_excerpt", "text": "estimate bb84 1500 0.1301209 1.8448345891121894e-10 116 118.60380959510803"}
+{"timestamp": "2026-12-15T21:57:18.752Z", "stage": 3, "event": "progress", "text": "I’ll compute the first-order correction from the Schur-sector expansion, then compare it with the direct finite-size runs."}
+{"timestamp": "2026-12-15T21:57:18.753Z", "stage": 3, "event": "edit", "text": "Add expansion.py"}
+{"timestamp": "2026-12-15T21:57:39.330Z", "stage": 3, "event": "output_excerpt", "text": "estimate 2pauli 1200 0.129478 3.379914189802284e-10 159 143.6278157234192"}
+{"timestamp": "2026-12-15T21:57:39.330Z", "stage": 3, "event": "output_excerpt", "text": "estimate 2pauli 800 0.12905 1.0564944163260105e-09 220 130.61522698402405"}
+{"timestamp": "2026-12-15T21:57:39.330Z", "stage": 3, "event": "output_excerpt", "text": "estimate 2pauli 900 0.1293826 2.4141449296403742e-11 32 143.58390522003174"}
+{"timestamp": "2026-12-15T21:57:39.330Z", "stage": 3, "event": "output_excerpt", "text": "estimate 2pauli 900 0.1293902 3.801792446420402e-12 6 173.92156338691711"}
+{"timestamp": "2026-12-15T21:57:52.170Z", "stage": 3, "event": "progress", "text": "The shifted profile improved the `n=1200` estimate. I’ll check the expansion’s combinatorial factors against the original recurrence."}
+{"timestamp": "2026-12-15T21:57:52.171Z", "stage": 3, "event": "edit", "text": "Update expansion.py"}
+{"timestamp": "2026-12-15T21:58:35.706Z", "stage": 3, "event": "progress", "text": "I’ll also certify the limiting channel directly with Arb. That can establish an asymptotic crossing without relying on a fitted curve."}
+{"timestamp": "2026-12-15T21:58:35.707Z", "stage": 3, "event": "edit", "text": "Add limit_proof.py"}
+{"timestamp": "2026-12-15T21:58:35.707Z", "stage": 3, "event": "command_excerpt", "text": "python3 -u $dir/limit_proof.py $1 $2 $dir/certificates/$1-600-$3.npy"}
+{"timestamp": "2026-12-15T21:58:39.267Z", "stage": 3, "event": "output_excerpt", "text": "Ic [1.0298095215119373869e-9 +/- 1.14e-12] positive True trace [0.999999999999999999999034557767446599096287955335148183172143717 +/- 5.04e-64] seconds 1101.2933542728424"}
+{"timestamp": "2026-12-15T21:58:39.267Z", "stage": 3, "event": "output_excerpt", "text": "estimate bb84 1500 0.1301749 4.529727982282413e-12 6 225.5844976902008"}
+{"timestamp": "2026-12-15T21:58:39.267Z", "stage": 3, "event": "output_excerpt", "text": "estimate bb84 1000 0.1300738 1.5689520332036553e-13 1 251.05559611320496"}
+{"timestamp": "2026-12-15T21:58:39.267Z", "stage": 3, "event": "output_excerpt", "text": "estimate bb84 1000 0.1300732 1.0397942163134641e-12 5 213.74515509605408"}
+{"timestamp": "2026-12-15T21:58:52.254Z", "stage": 3, "event": "progress", "text": "The `n=600` BB84 proof at `0.1293501` finished positive, including the tail bound. I’ll verify the limiting-channel logs and queue the strongest larger-block candidates."}
+{"timestamp": "2026-12-15T21:58:54.766Z", "stage": 3, "event": "output_excerpt", "text": "Ic [4.6338705577764552346e-11 +/- 1.21e-12] positive True trace [0.9999999999999966984694495993836903244535559649436024759186145319 +/- 7.40e-65]"}
+{"timestamp": "2026-12-15T21:58:54.766Z", "stage": 3, "event": "output_excerpt", "text": "Ic [-6.1378169582439190410e-11 +/- 1.22e-12] positive False trace [0.9999999999999966536426288219530896973989201351360548737359972245 +/- 8.06e-65]"}
+{"timestamp": "2026-12-15T21:58:54.766Z", "stage": 3, "event": "output_excerpt", "text": "Ic [5.8861176674938897602e-11 +/- 1.50e-12] positive True trace [0.9999999999999999999262507348452809454221953598735733313713313920 +/- 4.23e-65]"}
+{"timestamp": "2026-12-15T21:58:54.766Z", "stage": 3, "event": "output_excerpt", "text": "Ic [-6.6944152641006809956e-11 +/- 1.56e-12] positive False trace [0.9999999999999999999255208013245542748574507140832722576565738951 +/- 7.74e-65]"}
+{"timestamp": "2026-12-15T21:59:46.139Z", "stage": 3, "event": "progress", "text": "Arb confirms positive limiting `Ic` at BB84 `0.13055` and two-Pauli `0.13014`. I’ll record these separately from finite-block certificates and document the convergence argument."}
+{"timestamp": "2026-12-15T21:59:46.139Z", "stage": 3, "event": "edit", "text": "Update status.py"}
+{"timestamp": "2026-12-15T21:59:46.139Z", "stage": 3, "event": "edit", "text": "Add ASYMPTOTICS.md"}
+{"timestamp": "2026-12-15T22:00:06.622Z", "stage": 3, "event": "progress", "text": "The shifted `n=1200` search reached BB84 `0.1301805`. I’ll transfer that profile to `n=1500` and start wider proofs for the strongest candidates."}
+{"timestamp": "2026-12-15T22:00:06.623Z", "stage": 3, "event": "command_excerpt", "text": "python3 -u $dir/project.py $1 $3 $base.npy 3 2"}
+{"timestamp": "2026-12-15T22:00:07.949Z", "stage": 3, "event": "output_excerpt", "text": "estimate bb84 1200 0.1301805 2.0144188568567423e-10 168 253.59370136260986"}
+{"timestamp": "2026-12-15T22:00:07.949Z", "stage": 3, "event": "output_excerpt", "text": "estimate 2pauli 1200 0.129604 1.6391117257392224e-11 40 287.72784900665283"}
+{"timestamp": "2026-12-15T22:00:07.949Z", "stage": 3, "event": "output_excerpt", "text": "estimate 2pauli 1200 0.1296102 2.5983373857836953e-12 3 315.9530072212219"}
+{"timestamp": "2026-12-15T22:00:31.452Z", "stage": 3, "event": "progress", "text": "I’ll check whether the shifted profile also improves the limiting channel, and test it at smaller blocks where the first seeds stalled."}
+{"timestamp": "2026-12-15T22:00:31.453Z", "stage": 3, "event": "edit", "text": "Update sweep.py"}
+{"timestamp": "2026-12-15T22:00:31.453Z", "stage": 3, "event": "edit", "text": "Update limit_proof.py"}
+{"timestamp": "2026-12-15T22:00:31.453Z", "stage": 3, "event": "edit", "text": "Add transfer.py"}
+{"timestamp": "2026-12-15T22:00:39.931Z", "stage": 3, "event": "output_excerpt", "text": "estimate bb84 1200 0.13031 5.876156612873202e-11 122 348.7444200515747"}
+{"timestamp": "2026-12-15T22:01:09.349Z", "stage": 3, "event": "progress", "text": "The shifted profile raises the estimated BB84 limit to `0.130846`. I’ll check that improvement with Arb and test nearby values on both channels."}
+{"timestamp": "2026-12-15T22:01:09.350Z", "stage": 3, "event": "command_excerpt", "text": "python3 -u $dir/limit_proof.py $1 $2 $dir/certificates/bb84-1200-0.1301805-wide.npy"}
+{"timestamp": "2026-12-15T22:01:11.175Z", "stage": 3, "event": "output_excerpt", "text": "estimate bb84 1200 0.1303644 9.04359834325075e-12 34 405.80046677589417"}
+{"timestamp": "2026-12-15T22:01:22.720Z", "stage": 3, "event": "progress", "text": "The `n=1200` shifted search reached `0.1303644` in floating point. I’ll check the new limit intervals and monitor the finite proofs through their tail corrections."}
+{"timestamp": "2026-12-15T22:01:25.779Z", "stage": 3, "event": "output_excerpt", "text": "Ic [3.5107686289365114263e-11 +/- 2.45e-10] positive False trace [0.9999999999938557305190197094309930649925166411296347054010674958 +/- 6.52e-65]"}
+{"timestamp": "2026-12-15T22:01:25.779Z", "stage": 3, "event": "output_excerpt", "text": "Ic [-1.9504608865517081284e-11 +/- 2.48e-10] positive False trace [0.9999999999937758766327655054536093536493837644970669654358417390 +/- 6.48e-65]"}
+{"timestamp": "2026-12-15T22:01:25.779Z", "stage": 3, "event": "output_excerpt", "text": "Ic [2.1531948912658499529e-11 +/- 1.14e-12] positive True trace [0.9999999999999998607851849549999449346584882655083102963800356348 +/- 3.79e-65]"}
+{"timestamp": "2026-12-15T22:01:25.779Z", "stage": 3, "event": "output_excerpt", "text": "Ic [-1.7822925603362856084e-11 +/- 1.15e-12] positive False trace [0.9999999999999998598196442837773191876723773060109099960035841608 +/- 5.78e-65]"}
+{"timestamp": "2026-12-15T22:01:46.891Z", "stage": 3, "event": "progress", "text": "BB84 `0.13083` is positive in the shifted limit. Two-Pauli’s omitted mass is too large at cutoff 192, so I’ll rerun it at 240."}
+{"timestamp": "2026-12-15T22:01:46.892Z", "stage": 3, "event": "edit", "text": "Update limit_proof.py"}
+{"timestamp": "2026-12-15T22:01:46.892Z", "stage": 3, "event": "edit", "text": "Update status.py"}
+{"timestamp": "2026-12-15T22:01:46.892Z", "stage": 3, "event": "command_excerpt", "text": "python3 -u $dir/limit_proof.py 2pauli $noise $dir/certificates/bb84-1200-0.1301805-wide.npy"}
+{"timestamp": "2026-12-15T22:01:54.256Z", "stage": 3, "event": "output_excerpt", "text": "estimate bb84 1500 0.13035 1.1704197581721345e-10 38 73.20098662376404"}
+{"timestamp": "2026-12-15T22:02:13.643Z", "stage": 3, "event": "progress", "text": "The transferred profile also gives positive floating `Ic` at `n=900, q=0.1300`. I’ll compute its first-order scaling and verify the wider two-Pauli bounds."}
+{"timestamp": "2026-12-15T22:02:13.643Z", "stage": 3, "event": "edit", "text": "Update expansion.py"}
+{"timestamp": "2026-12-15T22:02:33.302Z", "stage": 3, "event": "output_excerpt", "text": "Ic [8.2062212995487500422e-12 +/- 1.76e-12] positive True trace [0.9999999999999999999840907688739379102974786813785148845433193039 +/- 7.57e-65]"}
+{"timestamp": "2026-12-15T22:02:33.302Z", "stage": 3, "event": "output_excerpt", "text": "Ic [-5.4456121280051575373e-12 +/- 1.77e-12] positive False trace [0.9999999999999999999839866919641597591789239169067953659764887843 +/- 6.92e-65]"}
+{"timestamp": "2026-12-15T22:02:33.302Z", "stage": 3, "event": "output_excerpt", "text": "estimate bb84 1500 0.13045 3.426766092120972e-11 133 100.58348178863525"}
+{"timestamp": "2026-12-15T22:02:33.302Z", "stage": 3, "event": "output_excerpt", "text": "estimate 2pauli 1200 0.1297 1.6697766733192528e-10 150 89.18227458000183"}
+{"timestamp": "2026-12-15T22:02:52.642Z", "stage": 3, "event": "progress", "text": "The wider limit proof confirms two-Pauli `0.13019`. I’ll start finite proofs at BB84 `0.13045` and two-Pauli `0.1297`, using extra width for two-Pauli."}
+{"timestamp": "2026-12-15T22:02:52.643Z", "stage": 3, "event": "command_excerpt", "text": "python3 -u $dir/project.py $1 $3 $base.npy 3 2"}
+{"timestamp": "2026-12-15T22:03:15.171Z", "stage": 3, "event": "progress", "text": "I’ll check the best profiles against the limiting channel and verify that the results snapshot tracks every detached proof."}
+{"timestamp": "2026-12-15T22:03:23.459Z", "stage": 3, "event": "output_excerpt", "text": "estimate bb84 1500 0.1304872 5.151531827812161e-12 1 158.00088667869568"}
+{"timestamp": "2026-12-15T22:03:23.459Z", "stage": 3, "event": "output_excerpt", "text": "estimate bb84 900 0.1301865 8.329750171212753e-12 5 149.3449935913086"}
+{"timestamp": "2026-12-15T22:03:41.124Z", "stage": 3, "event": "progress", "text": "The best transferred BB84 profile now estimates `0.1304872` at `n=1500` and `0.130932` in the limit. I’ll certify the latter with a fresh cutoff-240 run."}
+{"timestamp": "2026-12-15T22:03:41.125Z", "stage": 3, "event": "command_excerpt", "text": "python3 -u $dir/limit_proof.py $1 $2 $base"}
+{"timestamp": "2026-12-15T22:04:08.062Z", "stage": 3, "event": "progress", "text": "I’ll add a second, independent tail check that can certify completed sector prefixes while the full runs continue."}
+{"timestamp": "2026-12-15T22:04:08.063Z", "stage": 3, "event": "edit", "text": "Add prefix.py"}
+{"timestamp": "2026-12-15T22:04:12.399Z", "stage": 3, "event": "output_excerpt", "text": "Ic [1.1994339379941664631e-11 +/- 1.21e-12] positive True trace [0.9999999999999999999999857062241624555411458342821961244919575317 +/- 6.22e-65]"}
+{"timestamp": "2026-12-15T22:04:12.399Z", "stage": 3, "event": "output_excerpt", "text": "Ic [-1.1144493727648866616e-11 +/- 1.17e-12] positive False trace [0.9999999999999999999999854019358114161243850498221487937238663475 +/- 5.11e-65]"}
+{"timestamp": "2026-12-15T22:04:12.399Z", "stage": 3, "event": "output_excerpt", "text": "Ic [5.6459493791337703184e-12 +/- 1.11e-12] positive True trace [0.9999999999999999999999999999776684522806429213521469595027755678 +/- 7.11e-65]"}
+{"timestamp": "2026-12-15T22:04:12.399Z", "stage": 3, "event": "output_excerpt", "text": "Ic [-6.0180689370661205606e-12 +/- 1.14e-12] positive False trace [0.9999999999999999999999999999774992652566098628591602505801904930 +/- 4.03e-65]"}
+{"timestamp": "2026-12-15T22:04:24.723Z", "stage": 3, "event": "progress", "text": "Arb now confirms limiting positivity at BB84 `0.130925` and two-Pauli `0.13044`. I’ll keep those distinct from the finite-block results and check the `n=600` tails again."}
+{"timestamp": "2026-12-15T22:04:28.389Z", "stage": 3, "event": "output_excerpt", "text": "estimate bb84 1500 0.130427 5.17028552645625e-11 133 214.86707186698914"}
+{"timestamp": "2026-12-15T22:04:28.389Z", "stage": 3, "event": "output_excerpt", "text": "estimate 2pauli 800 0.1293091 3.2476061692003825e-11 124 337.276159286499"}
+{"timestamp": "2026-12-15T22:04:28.389Z", "stage": 3, "event": "output_excerpt", "text": "estimate 2pauli 900 0.1293914 6.047627375028681e-13 2 209.63240814208984"}
+{"timestamp": "2026-12-15T22:04:28.389Z", "stage": 3, "event": "output_excerpt", "text": "estimate 2pauli 1000 0.1295015 2.206988336579715e-12 11 273.0198130607605"}
+{"timestamp": "2026-12-15T22:05:04.170Z", "stage": 3, "event": "progress", "text": "The tail-corrected prefix proves two-Pauli `0.1288127` at `n=600`. I’ll set up the detached monitor to refresh results until every remaining proof finishes."}
+{"timestamp": "2026-12-15T22:05:04.170Z", "stage": 3, "event": "edit", "text": "Add finish.py"}
+{"timestamp": "2026-12-15T22:05:04.170Z", "stage": 3, "event": "edit", "text": "Update ASYMPTOTICS.md"}
+{"timestamp": "2026-12-15T22:05:04.170Z", "stage": 3, "event": "command_excerpt", "text": "python3 -u $dir/project.py $1 $3 $base.npy 3 2"}
+{"timestamp": "2026-12-15T22:05:10.613Z", "stage": 3, "event": "output_excerpt", "text": "estimate 2pauli 1200 0.1299787 8.657165220280742e-12 15 255.62221097946167"}
+{"timestamp": "2026-12-15T22:05:27.275Z", "stage": 3, "event": "progress", "text": "I’ll verify the archived hashes, interval endpoints, and worker affinities before reporting the current records."}
+{"timestamp": "2026-12-15T22:05:29.176Z", "stage": 3, "event": "output_excerpt", "text": "Ic [6.0000000000000000000e-10 +/- 1.63e-11] positive True trace [0.999999999999727467935328059111342798223910448874568848860616358 +/- 3.48e-64]"}
+{"timestamp": "2026-12-15T22:05:29.176Z", "stage": 3, "event": "output_excerpt", "text": "Ic [1.0000000000000000000e-11 +/- 3.30e-12] positive True trace [0.999999999999999963915574512280414670810427129934022122418740524 +/- 6.80e-64]"}
+{"timestamp": "2026-12-15T22:05:29.176Z", "stage": 3, "event": "output_excerpt", "text": "estimate bb84 1500 0.1304763 7.835094544830809e-12 6 287.1174461841583"}
+{"timestamp": "2026-12-15T22:05:45.433Z", "stage": 3, "event": "progress", "text": "Two-Pauli `0.1289707` now has a positive tail-corrected lower bound of `6.70e-12`. I’ll check the latest optimized states and wait for the full `n=600` intervals."}
+{"timestamp": "2026-12-15T22:06:09.598Z", "stage": 3, "event": "progress", "text": "I’ll evaluate the first-order coefficients for the strongest profiles and bracket the improved two-Pauli limit with Arb."}
+{"timestamp": "2026-12-15T22:06:09.601Z", "stage": 3, "event": "command_excerpt", "text": "python3 -u $dir/limit_proof.py 2pauli $noise $base"}
+{"timestamp": "2026-12-15T22:06:09.601Z", "stage": 3, "event": "command_excerpt", "text": "python3 $dir/expansion.py $dir/certificates/limit/bb84-1500-0.1304872.npy"}
+{"timestamp": "2026-12-15T22:06:09.601Z", "stage": 3, "event": "command_excerpt", "text": "python3 $dir/expansion.py $base"}
+{"timestamp": "2026-12-15T22:06:30.346Z", "stage": 3, "event": "output_excerpt", "text": "Ic [5.1713140402352177072e-12 +/- 1.18e-12] positive True trace [0.9999999999999999999999901542765416066580877086010340532422887621 +/- 5.58e-65]"}
+{"timestamp": "2026-12-15T22:06:30.346Z", "stage": 3, "event": "output_excerpt", "text": "Ic [-4.4973053737020277087e-12 +/- 1.22e-12] positive False trace [0.9999999999999999999999900185546996494542896733687343883338011654 +/- 6.46e-65]"}
+{"timestamp": "2026-12-15T22:06:30.346Z", "stage": 3, "event": "output_excerpt", "text": "estimate 2pauli 1200 0.1299937 1.352889902066445e-12 3 316.36959886550903"}
+{"timestamp": "2026-12-15T22:06:57.204Z", "stage": 3, "event": "progress", "text": "The best fixed-profile estimates are BB84 `0.130932 − 0.654/n` and two-Pauli `0.130581 − 0.669/n`. I’ll document the numerical uncertainty and check the final proof logs."}
+{"timestamp": "2026-12-15T22:06:57.204Z", "stage": 3, "event": "edit", "text": "Update ASYMPTOTICS.md"}
+{"timestamp": "2026-12-15T22:07:11.936Z", "stage": 3, "event": "output_excerpt", "text": "estimate 2pauli 1200 0.129996 2.3514330020845833e-13 5 373.5445625782013"}
+{"timestamp": "2026-12-15T22:07:11.936Z", "stage": 3, "event": "output_excerpt", "text": "estimate bb84 1500 0.1304838 1.189012562214792e-12 4 379.76979088783264"}
+{"timestamp": "2026-12-15T22:09:29.443Z", "stage": 3, "event": "progress", "text": "BB84 `0.129451` now has a positive tail-corrected prefix. I’m waiting for the full `0.1295477` run because its rounded progress interval still includes zero."}
+{"timestamp": "2026-12-15T22:10:14.750Z", "stage": 3, "event": "output_excerpt", "text": "Ic [6.0320547948938818550e-10 +/- 1.01e-12] positive True trace [0.999999999999999999999999379046949988507885996675400793719225880 +/- 6.60e-64] seconds 1001.4942493438721"}
+{"timestamp": "2026-12-15T22:10:14.750Z", "stage": 3, "event": "output_excerpt", "text": "Ic [1.2318463177946829129e-11 +/- 9.69e-13] positive True trace [0.999999999999999999999999701231736551436889773597727045759126426 +/- 3.41e-64] seconds 981.0746030807495"}
+{"timestamp": "2026-12-15T22:10:14.750Z", "stage": 3, "event": "output_excerpt", "text": "Ic [9.7171398531770147855e-12 +/- 1.20e-12] positive True trace [0.999999999999999999999999999955531639914408486593264139351933214 +/- 9.51e-64] seconds 1032.8474061489105"}
+{"timestamp": "2026-12-15T22:10:35.685Z", "stage": 3, "event": "progress", "text": "Both full `n=600` proofs passed at the highest requested points. I’ll verify the saved endpoints and list the active high-`n` jobs."}
+{"timestamp": "2026-12-15T22:11:11.621Z", "stage": 3, "event": "report_summary", "text": "Both 600-qubit results and limiting positivity were established. The larger finite trials were still pending at the end of this session."}
